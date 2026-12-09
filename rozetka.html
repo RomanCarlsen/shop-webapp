@@ -1,0 +1,478 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rozetka.com.ua — TechnoMarket</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg: #141414;
+            --surface: #1e1e1e;
+            --surface-2: #262626;
+            --border: #323232;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --green: #00a046;
+            --green-hover: #00b34e;
+            --red: #ef4444;
+            --amber: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 92px;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 14px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .search-box {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            padding: 10px 14px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+            .tab-btn.active {
+                background: #333;
+                color: var(--text);
+                border-color: #555;
+            }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .badge-top {
+            display: inline-block;
+            background: var(--amber);
+            color: #111;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .product-img-box {
+            width: 100%;
+            height: 240px;
+            background: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+            .product-img-box img {
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+            }
+
+        .title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .stock {
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--red);
+            margin: 8px 0;
+        }
+
+        .notice-box {
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            background: rgba(245, 158, 11, 0.08);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #fde68a;
+            margin-top: 8px;
+        }
+
+        .list-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+            .list-row:last-child {
+                border-bottom: none;
+            }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .code-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 13px;
+            margin-top: 6px;
+            word-break: break-all;
+        }
+
+        .btn-green {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 16px;
+            background: var(--green);
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+            .btn-green:hover {
+                background: var(--green-hover);
+            }
+
+        .bottom-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 30, 30, 0.96);
+            border-top: 1px solid var(--border);
+            padding: 10px 14px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .bottom-inner {
+            width: 100%;
+            max-width: 640px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        input, select {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            color: var(--text);
+            margin-top: 6px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <button class="icon-btn" id="backBtn" onclick="goBack()">‹</button>
+        <input class="search-box" id="searchInput" type="text" placeholder="Я шукаю..." oninput="renderCatalogSearch()" />
+    </div>
+
+    <div id="productView">
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-about" onclick="switchTab('about')">Про товар</button>
+            <button class="tab-btn" id="tab-specs" onclick="switchTab('specs')">Характеристики</button>
+            <button class="tab-btn" id="tab-reviews" onclick="switchTab('reviews')">Відгуки</button>
+        </div>
+
+        <div class="container" id="panel-about">
+            <div class="card">
+                <span class="badge-top">ТОП ПРОДАЖІВ</span>
+                <div class="product-img-box">
+                    <img id="pImg" src="img/ecoflow-river-3-max-plus-wireless.webp" alt="EcoFlow RIVER 3 Max Plus Wireless" />
+                </div>
+                <h1 class="title" id="pTitle">Зарядна станція EcoFlow RIVER 3 Max Plus Wireless / 600 Вт (EFRIVER3MP-Wireless-EU-CBOX)</h1>
+                <div class="meta-row">
+                    <span class="stock">Є в наявності</span>
+                    <span>Немає відгуків</span>
+                </div>
+                <div class="price" id="pPrice">25 499 ₴</div>
+                <div class="notice-box">Оплата онлайн банківською карткою без комісії магазину.</div>
+            </div>
+
+            <div class="card">
+                <div class="list-row" onclick="openSellerCatalog()">
+                    <div><strong>Продавець</strong><div class="muted">TechnoMarket</div></div>
+                    <span>›</span>
+                </div>
+                <div class="list-row">
+                    <div>
+                        <strong>Доставка</strong>
+                        <div class="muted">Ваше місто: <span id="cityLabel">Дніпро</span></div>
+                        <div class="muted" style="margin-top:6px;">Доставка у відділення Нової Пошти · Кур'єр Нової пошти</div>
+                    </div>
+                    <span>›</span>
+                </div>
+                <div class="list-row" onclick="openCheckout()">
+                    <div><strong>Оплата та гарантія</strong><div class="muted">Оплата карткою Visa/MasterCard · Обмін/повернення 14 днів</div></div>
+                    <span>›</span>
+                </div>
+                <div class="list-row" onclick="openSellerCatalog()">
+                    <div><strong>Усі товари TechnoMarket</strong></div>
+                    <span>›</span>
+                </div>
+                <div style="margin-top:10px;">
+                    <div class="muted">Код товару</div>
+                    <div class="code-box" id="pCode">pp_4d549ad1-39ea-4683-99f5-ea7c4f100b60</div>
+                </div>
+                <div style="margin-top:12px;">
+                    <button class="btn-green" onclick="openCheckout()">Служба підтримки / Оформити</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container hidden" id="panel-specs">
+            <div class="card">
+                <div class="list-row"><div><div class="muted">Модель</div><strong id="sModel">Зарядна станція EcoFlow RIVER 3 Max Plus Wireless / 600 Вт</strong></div></div>
+                <div class="list-row"><div><div class="muted">Бренд</div><strong>EcoFlow</strong></div></div>
+                <div class="list-row"><div><div class="muted">Категорія</div><strong>Зарядні станції</strong></div></div>
+                <div class="list-row"><div><div class="muted">Стан</div><strong>Новий товар</strong></div></div>
+            </div>
+        </div>
+
+        <div class="container hidden" id="panel-reviews">
+            <div class="card">
+                <p class="muted">У цього товару поки немає відгуків.</p>
+            </div>
+        </div>
+
+        <div class="bottom-bar">
+            <div class="bottom-inner">
+                <button class="btn-green" onclick="openCheckout()">Купити зараз</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hidden" id="checkoutView">
+        <div class="card">
+            <h2 class="title">Оформлення замовлення</h2>
+            <p class="muted" id="checkoutProductTitle" style="margin-bottom:12px;">Зарядна станція EcoFlow RIVER 3 Max Plus Wireless / 600 Вт</p>
+
+            <label class="muted">Місто доставки</label>
+            <select id="citySelect" onchange="document.getElementById('cityLabel').textContent = this.value">
+                <option selected>Дніпро</option>
+                <option>Київ</option>
+                <option>Львів</option>
+                <option>Одеса</option>
+                <option>Харків</option>
+            </select>
+
+            <label class="muted">Спосіб оплати</label>
+            <select id="paySelect">
+                <option>Оплата карткою Visa/MasterCard</option>
+                <option>Оплата при отриманні</option>
+            </select>
+
+            <label class="muted">Отримувач (ПІБ та телефон)</label>
+            <input id="recipientInput" type="text" placeholder="Іван Іваненко, +380..." />
+
+            <div class="price" id="checkoutPrice">25 499 ₴</div>
+            <button class="btn-green" onclick="submitOrder()">Підтверджую замовлення</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="catalogView">
+        <div class="card">
+            <h2 class="title">TechnoMarket — каталог</h2>
+            <div id="catalogList"></div>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        if (tg) { tg.ready(); tg.expand(); }
+
+        const ITEMS = [
+        {
+        id: "ecoflow",
+        title: "Зарядна станція EcoFlow RIVER 3 Max Plus Wireless / 600 Вт (EFRIVER3MP-Wireless-EU-CBOX)",
+        price: "25 499 ₴",
+        code: "pp_4d549ad1-39ea-4683-99f5-ea7c4f100b60",
+        img: "img/ecoflow-river-3-max-plus-wireless.webp"
+        },
+        {
+        id: "washer1",
+        title: "Пральна машина LG F2X5FS5W",
+        price: "26 999 ₴",
+        code: "pp_lg-f2x5fs5w-26999",
+        img: "img/washer-lg-1.webp"
+        },
+        {
+        id: "airpods",
+        title: "Навушники Apple AirPods Pro with MagSafe Case USB-C (3-тє покоління)",
+        price: "14 399 ₴",
+        code: "pp_airpods-pro-usbc-14399",
+        img: "img/airpods-pro.webp"
+        }
+        ];
+
+        let currentItem = ITEMS[0];
+
+        function switchTab(name) {
+        ["about", "specs", "reviews"].forEach(t => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== name);
+        document.getElementById("tab-" + t).classList.toggle("active", t === name);
+        });
+        }
+
+        function showView(viewId) {
+        ["productView", "checkoutView", "catalogView"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== viewId);
+        });
+        }
+
+        function openCheckout() {
+        document.getElementById("checkoutProductTitle").textContent = currentItem.title;
+        document.getElementById("checkoutPrice").textContent = currentItem.price;
+        showView("checkoutView");
+        }
+
+        function openSellerCatalog() {
+        renderCatalogSearch();
+        showView("catalogView");
+        }
+
+        function renderCatalogSearch() {
+        const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+        const filtered = ITEMS.filter(i => i.title.toLowerCase().includes(q));
+        const box = document.getElementById("catalogList");
+        box.innerHTML = filtered.map(item => `
+        <div class="list-row" onclick="selectItem('${item.id}')">
+        <div><strong>${item.title}</strong><div class="muted">${item.price}</div></div>
+        <span>›</span>
+        </div>
+        `).join("");
+        }
+
+        function selectItem(id) {
+        const found = ITEMS.find(i => i.id === id);
+        if (!found) return;
+        currentItem = found;
+        document.getElementById("pTitle").textContent = found.title;
+        document.getElementById("pPrice").textContent = found.price;
+        document.getElementById("pCode").textContent = found.code;
+        document.getElementById("pImg").src = found.img;
+        document.getElementById("sModel").textContent = found.title;
+        switchTab("about");
+        showView("productView");
+        }
+
+        function goBack() {
+        if (!document.getElementById("checkoutView").classList.contains("hidden") ||
+        !document.getElementById("catalogView").classList.contains("hidden")) {
+        showView("productView");
+        }
+        }
+
+        function submitOrder() {
+        const payload = {
+        product: currentItem.title,
+        price: currentItem.price,
+        city: document.getElementById("citySelect").value,
+        payment: document.getElementById("paySelect").value,
+        recipient: document.getElementById("recipientInput").value.trim()
+        };
+        if (tg) {
+        tg.sendData(JSON.stringify(payload));
+        }
+        alert("Замовлення оформлено: " + currentItem.title);
+        showView("productView");
+        }
+    </script>
+</body>
+</html>
